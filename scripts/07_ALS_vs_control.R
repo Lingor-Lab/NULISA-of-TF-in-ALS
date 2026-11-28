@@ -14,7 +14,7 @@ volcano_ALS <- function(res, up_colour) {
 }
 
 fig2a <- volcano_ALS(limma_ALS$TF, col_orange)
-ggsave("figures/Fig2a_volcano_ALS_vs_CTRL_TF.pdf", fig2a, width = 4.5, height = 6, dpi = 300)
+ggsave("figures/Fig2a_volcano_ALS_vs_CTRL_TF.pdf", fig2a, width = 4.5, height = 6, dpi = 300, device = cairo_pdf)
 
 ## Figure 2b: Correlation of significant targets between TF and other biofluids -
 # Pearson correlation per target between TF and another biofluid (n = 50).
@@ -51,7 +51,7 @@ heat_TF_biofluids <- cor_TF_biofluids %>%
          sig    = sig_symbol(p_value))
 
 fig2b <- plot_cor_tiles(heat_TF_biofluids, y = "Fluid", fill = "r", fill_name = "Pearson r")
-ggsave("figures/Fig2b_correlation_TF_vs_biofluids.pdf", fig2b, width = 10, height = 6, dpi = 300)
+ggsave("figures/Fig2b_correlation_TF_vs_biofluids.pdf", fig2b, width = 10, height = 6, dpi = 300, device = cairo_pdf)
 
 ## Figure 2c: Spearman correlation of significant targets with clinical data ----
 clin_vars <- c("AAP", "AAO", "DD", "ALSFRSR_1", "VC_percent", "PR")
@@ -91,7 +91,7 @@ heat_clinical <- res_clinical$TF %>%
          sig = sig_symbol(p_value, trend = TRUE))
 
 fig2c <- plot_cor_tiles(heat_clinical, y = "Clinical", fill = "rho", fill_name = "Spearman rho")
-ggsave("figures/Fig2c_correlation_TF_vs_clinical.pdf", fig2c, width = 10, height = 6, dpi = 300)
+ggsave("figures/Fig2c_correlation_TF_vs_clinical.pdf", fig2c, width = 10, height = 6, dpi = 300, device = cairo_pdf)
 
 ## Figure 2d: ALS vs. control differences of TF targets across biofluids --------
 # turquoise = higher in ALS, purple = higher in controls
@@ -120,7 +120,7 @@ fig2d <- ggplot(dot_data, aes(x = Target, y = Biofluid)) +
         axis.text.x = element_text(angle = 45, hjust = 1),
         legend.position = "bottom", legend.box = "horizontal")
 
-ggsave("figures/Fig2d_dotplot_ALS_vs_CTRL_biofluids.pdf", fig2d, width = 10, height = 3, dpi = 300)
+ggsave("figures/Fig2d_dotplot_ALS_vs_CTRL_biofluids.pdf", fig2d, width = 10, height = 3, dpi = 300, device = cairo_pdf)
 
 ## Figure 2e: NULISA NfL (NEFL) vs. CSF NfL measured by SIMOA (ALS) -------------
 nfl_simoa <- NULISA_Data %>%
@@ -153,7 +153,7 @@ fig2e <- ggplot(nfl_simoa, aes(NfL, value)) +
   theme(legend.position = "bottom", strip.background = element_blank(),
         strip.text = element_text(face = "bold"))
 
-ggsave("figures/Fig2e_NfL_NULISA_vs_SIMOA.pdf", fig2e, width = 10, height = 4, dpi = 300)
+ggsave("figures/Fig2e_NfL_NULISA_vs_SIMOA.pdf", fig2e, width = 10, height = 4, dpi = 300, device = cairo_pdf)
 
 
 ## Supplementary Figure 7: PCA of TF of ALS patients (n = 32) -------------------
@@ -173,7 +173,7 @@ figS7 <- plot_pca(pca_tf_als, "AAP", scale_color_gradient(high = col_purple, low
          plot_pca(pca_tf_als, "NfL", scale_color_gradient(low = "#FED3C2", high = "#B63502"),
                   open_na = TRUE) +
          plot_layout(ncol = 3)
-ggsave("figures/SuppFig7_PCA_TF_ALS_clinical.pdf", figS7, width = 13.5, height = 9, dpi = 300)
+ggsave("figures/SuppFig7_PCA_TF_ALS_clinical.pdf", figS7, width = 13.5, height = 9, dpi = 300, device = cairo_pdf)
 
 ## Supplementary Figure 8: Volcano plots ALS vs. control in CSF, serum, plasma --
 figS8 <- cowplot::plot_grid(
@@ -184,11 +184,11 @@ figS8 <- cowplot::plot_grid(
     ggbreak::scale_y_cut(breaks = 4, which = c(1, 2), scales = c(1, 8), space = 0.1),
   nrow = 1, align = "h")
 ggsave("figures/SuppFig8_volcano_ALS_vs_CTRL_CSF_serum_plasma.pdf", figS8,
-       width = 12, height = 6, units = "in", limitsize = FALSE)
+       width = 12, height = 6, units = "in", limitsize = FALSE, device = cairo_pdf)
 
 ## Supplementary Figure 9: Volcano plot ALS vs. control in TF, n = 58 -----------
 figS9 <- volcano_ALS(limma_ALS_TF_all, col_orange)
-ggsave("figures/SuppFig9_volcano_ALS_vs_CTRL_TF_all.pdf", figS9, width = 4.5, height = 6, dpi = 300)
+ggsave("figures/SuppFig9_volcano_ALS_vs_CTRL_TF_all.pdf", figS9, width = 4.5, height = 6, dpi = 300, device = cairo_pdf)
 
 ## Supplementary Figure 10: NULISA NfL across biofluids (n = 50) ----------------
 fluids <- c("OTHER", "CSF", "SERUM", "PLASMA")
@@ -237,7 +237,7 @@ figS10 <- ggplot(nfl_pairs, aes(x, y)) +
        y = "NfL (median-normalized NPQ): second biofluid") +
   theme_classic(base_size = 14) +
   theme(legend.position = "none")
-ggsave("figures/SuppFig10_NfL_correlation_biofluids.pdf", figS10, width = 16, height = 6, dpi = 300)
+ggsave("figures/SuppFig10_NfL_correlation_biofluids.pdf", figS10, width = 16, height = 6, dpi = 300, device = cairo_pdf)
 
 
 ## Supplementary Table 5: limma, ALS vs. control in all biofluids ---------------

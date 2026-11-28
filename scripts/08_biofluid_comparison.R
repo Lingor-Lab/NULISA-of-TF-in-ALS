@@ -13,7 +13,7 @@ pca_biofluids <- run_pca(make_limma_input("NPQ", c("OTHER", "CSF", "SERUM", "PLA
 fig3a <- plot_pca(pca_biofluids, "SampleMatrixType",
                   scale_color_manual(values = col_fluid[c("OTHER", "SERUM", "PLASMA", "CSF")]),
                   colour_name = "Biofluid")
-ggsave("figures/Fig3a_PCA_biofluids.pdf", fig3a, width = 4, height = 4, dpi = 300)
+ggsave("figures/Fig3a_PCA_biofluids.pdf", fig3a, width = 4, height = 4, dpi = 300, device = cairo_pdf)
 
 ## Figure 3b: Mean NPQ per target, TF vs. serum, plasma and CSF -----------------
 # Mean NPQ per target and biofluid across all samples measured on the NULISA
@@ -36,7 +36,7 @@ fig3b <- plot_mean_cor("mean_NPQ_SERUM",  "mean_normNPQ_volume_Other2", "mean NP
          plot_mean_cor("mean_NPQ_PLASMA", "mean_normNPQ_volume_Other2", "mean NPQ plasma", "mean normNPQ volume TF", col_fluid[["PLASMA"]]) |
          plot_mean_cor("mean_NPQ_CSF",    "mean_normNPQ_volume_Other2", "mean NPQ CSF",    "mean normNPQ volume TF", col_fluid[["CSF"]])
 
-ggsave("figures/Fig3b_mean_NPQ_TF_vs_biofluids.pdf", fig3b, width = 9, height = 4, dpi = 300)
+ggsave("figures/Fig3b_mean_NPQ_TF_vs_biofluids.pdf", fig3b, width = 9, height = 4, dpi = 300, device = cairo_pdf)
 
 ## Figure 3c-e: Volcano plots TF vs. serum, plasma and CSF ----------------------
 volcano_biofluid <- function(fluid) {
@@ -47,7 +47,7 @@ volcano_biofluid <- function(fluid) {
 }
 
 fig3ce <- volcano_biofluid("SERUM") | volcano_biofluid("PLASMA") | volcano_biofluid("CSF")
-ggsave("figures/Fig3c-e_volcano_TF_vs_biofluids.pdf", fig3ce, width = 12, height = 4, dpi = 300)
+ggsave("figures/Fig3c-e_volcano_TF_vs_biofluids.pdf", fig3ce, width = 12, height = 4, dpi = 300, device = cairo_pdf)
 
 ## Figure 3f-g: Protein-protein interaction networks ----------------------------
 # Created in STRING (Markov Cluster Algorithm, default parameters) from the
@@ -59,7 +59,7 @@ write.csv(consistent_targets, "tables/Fig3f-g_consistent_targets_for_STRING.csv"
 figS11 <- plot_mean_cor("mean_NPQ_PLASMA", "mean_NPQ_SERUM", "mean NPQ plasma", "mean NPQ serum", col_purple) |
           plot_mean_cor("mean_NPQ_PLASMA", "mean_NPQ_CSF",   "mean NPQ plasma", "mean NPQ CSF",   col_purple) |
           plot_mean_cor("mean_NPQ_SERUM",  "mean_NPQ_CSF",   "mean NPQ serum",  "mean NPQ CSF",   col_purple)
-ggsave("figures/SuppFig11_mean_NPQ_CSF_vs_blood.pdf", figS11, width = 9, height = 4, dpi = 300)
+ggsave("figures/SuppFig11_mean_NPQ_CSF_vs_blood.pdf", figS11, width = 9, height = 4, dpi = 300, device = cairo_pdf)
 
 ## Supplementary Figure 12: Biofluid volcano plots by protein properties --------
 # columns: serum, plasma, CSF; rows: mass, net charge, secretion
@@ -69,7 +69,7 @@ figS12 <- map(c("SERUM", "PLASMA", "CSF"), \(f)
   list_flatten() %>%
   wrap_plots(ncol = 3, byrow = FALSE)
 ggsave("figures/SuppFig12_volcano_biofluids_protein_properties.pdf", figS12,
-       width = 15, height = 13, dpi = 300)
+       width = 15, height = 13, dpi = 300, device = cairo_pdf)
 
 ## Supplementary Figure 13: logFC of TF vs. two biofluids -----------------------
 logfc_wide <- imap_dfr(limma_biofluids, \(res, fl)
@@ -123,7 +123,7 @@ plot_logfc_scatter <- function(fx, fy) {
 figS13 <- plot_logfc_scatter("SERUM", "CSF") |      # a
           plot_logfc_scatter("PLASMA", "CSF") |     # b
           plot_logfc_scatter("PLASMA", "SERUM")     # c
-ggsave("figures/SuppFig13_logFC_scatter_biofluids.pdf", figS13, width = 18, height = 6, dpi = 300)
+ggsave("figures/SuppFig13_logFC_scatter_biofluids.pdf", figS13, width = 18, height = 6, dpi = 300, device = cairo_pdf)
 
 ## Supplementary Figure 14: Significant cross-biofluid correlations, whole cohort
 biofluid_values <- NULISA_Data %>%
@@ -172,7 +172,7 @@ figS14 <- cor_all_all %>%
   coord_fixed() +
   theme_classic(base_size = 14) +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
-ggsave("figures/SuppFig14_cross_biofluid_correlations.pdf", figS14, width = 16, height = 5, dpi = 300)
+ggsave("figures/SuppFig14_cross_biofluid_correlations.pdf", figS14, width = 16, height = 5, dpi = 300, device = cairo_pdf)
 
 
 ## Supplementary Table 2: Detectability and direction of change per target ------

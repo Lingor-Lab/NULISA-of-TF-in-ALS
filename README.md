@@ -33,4 +33,4 @@ Figures are written to `figures/` and tables to `tables/`, which are created by 
 
 ## Contact
 
-For any inquiries related to this work, please contact TODO at TODO.
+For any inquiries related to this work, please contact Antonia Demleitner at Antonia.Demleitner@tum.de.

@@ -26,7 +26,7 @@ plot_detectability <- function(fluid, title) {
 }
 
 fig1b <- plot_detectability("OTHER", "Detectability TF")
-ggsave("figures/Fig1b_detectability_TF.pdf", fig1b, width = 15, height = 6, dpi = 300)
+ggsave("figures/Fig1b_detectability_TF.pdf", fig1b, width = 15, height = 6, dpi = 300, device = cairo_pdf)
 
 ## Figure 1c: PCA of TF (n = 58) with different normalisation strategies --------
 normalisations <- c(raw    = "NPQ",
@@ -42,14 +42,14 @@ fig1c <- imap(pca_norm, \(p, nm)
            colour_name = "WL", title = nm)) %>%
   wrap_plots(nrow = 1)
 
-ggsave("figures/Fig1c_PCA_TF_normalisation.pdf", fig1c, width = 16, height = 4, dpi = 300)
+ggsave("figures/Fig1c_PCA_TF_normalisation.pdf", fig1c, width = 16, height = 4, dpi = 300, device = cairo_pdf)
 
 
 ## Supplementary Figure 1: Detectability in CSF, plasma and serum ----------------
 figS1 <- plot_detectability("CSF", "Detectability CSF") /
          plot_detectability("PLASMA", "Detectability plasma") /
          plot_detectability("SERUM", "Detectability serum")
-ggsave("figures/SuppFig1_detectability_CSF_plasma_serum.pdf", figS1, width = 15, height = 18, dpi = 300)
+ggsave("figures/SuppFig1_detectability_CSF_plasma_serum.pdf", figS1, width = 15, height = 18, dpi = 300, device = cairo_pdf)
 
 ## Supplementary Figure 2: Heatmaps of TF expression by normalisation strategy --
 
@@ -71,7 +71,7 @@ heatmaps_norm <- map(names(inputs_norm), \(nm) {
 
 # a) raw, b) WL, c) volume, d) median
 figS2 <- cowplot::plot_grid(plotlist = heatmaps_norm, ncol = 2, labels = c("a", "b", "c", "d"))
-ggsave("figures/SuppFig2_heatmaps_TF_normalisation.pdf", figS2, width = 14, height = 20)
+ggsave("figures/SuppFig2_heatmaps_TF_normalisation.pdf", figS2, width = 14, height = 20, device = cairo_pdf)
 
 ## Supplementary Figure 3: PCA of TF (n = 58) by clinical parameters ------------
 pca_tf_all <- pca_norm$median
@@ -85,4 +85,4 @@ figS3 <- plot_pca(pca_tf_all, "AAP", scale_color_gradient(high = col_purple, low
          plot_pca(pca_tf_all, "RL_total", scale_color_gradient(high = "#E7B800", low = col_purple),
                   colour_name = "WL", shape = "Tears") +
          plot_layout(ncol = 2)
-ggsave("figures/SuppFig3_PCA_TF_clinical.pdf", figS3, width = 9, height = 9, dpi = 300)
+ggsave("figures/SuppFig3_PCA_TF_clinical.pdf", figS3, width = 9, height = 9, dpi = 300, device = cairo_pdf)

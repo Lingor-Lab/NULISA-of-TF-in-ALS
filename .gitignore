@@ -1,0 +1,26 @@
+# --- Data -------------------------------------------------------------------
+# Individual patient data must never be committed (GDPR).
+# Everything in data/ is ignored except the README and the public annotations.
+data/*
+!data/README.md
+!data/UniProt_Data.csv
+!data/Uniprot_sequences.csv
+!data/Uniprot_subcellularlocalization.csv
+!data/Secretome.csv
+
+# --- Outputs (re-created by the scripts) ------------------------------------
+figures/
+tables/
+
+# --- R / RStudio ------------------------------------------------------------
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.Rapp.history
+*.Rcheck/
+
+# --- OS / editors -----------------------------------------------------------
+.DS_Store
+Thumbs.db
+*~

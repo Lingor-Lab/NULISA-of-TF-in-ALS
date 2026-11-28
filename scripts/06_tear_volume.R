@@ -16,7 +16,7 @@ figS4 <- Clinical_Data %>%
   geom_histogram(binwidth = 1, color = "black", fill = "#00AFBB") +
   labs(x = "Wetting length", y = "Number of measurements") +
   theme_classic()
-ggsave("figures/SuppFig4_histogram_wetting_length.pdf", figS4, width = 6, height = 4, dpi = 300)
+ggsave("figures/SuppFig4_histogram_wetting_length.pdf", figS4, width = 6, height = 4, dpi = 300, device = cairo_pdf)
 
 ## Supplementary Figure 5: Volcano plots high vs. low TF volume -----------------
 tears_props <- plot_volcano_properties(limma_tears, "adj.P.Val", p_cut = 0.05, fc_lines = 0,
@@ -26,7 +26,7 @@ figS5 <- plot_volcano(limma_tears, "adj.P.Val", p_cut = 0.05, fc_lines = 0,
                       ylab = "-log10 adj. p-value") +
          tears_props$mass + tears_props$secretion + tears_props$netcharge +
          plot_layout(ncol = 2)
-ggsave("figures/SuppFig5_volcano_basal_vs_reflex.pdf", figS5, width = 9, height = 10, dpi = 300)
+ggsave("figures/SuppFig5_volcano_basal_vs_reflex.pdf", figS5, width = 9, height = 10, dpi = 300, device = cairo_pdf)
 
 ## Supplementary Figure 6: Heatmap of targets differing between low/high volume -
 tf_expression_t <- as.data.frame(t(input_tf_all$expression))
@@ -45,7 +45,7 @@ targets_plot <- limma_tears %>%
 
 mat_sorted <- t(as.matrix(tf_expression_t[rownames(ann_col), targets_plot, drop = FALSE]))
 
-pdf("figures/SuppFig6_heatmap_basal_vs_reflex.pdf", width = 12, height = 6)
+cairo_pdf("figures/SuppFig6_heatmap_basal_vs_reflex.pdf", width = 12, height = 6)
 pheatmap(mat = mat_sorted,
          scale = "row",
          cluster_cols = FALSE,   # columns sorted by wetting length

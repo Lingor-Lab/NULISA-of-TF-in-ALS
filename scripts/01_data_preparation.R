@@ -97,7 +97,7 @@ if (FALSE) {
   library(UniprotR)
 
   # Human Protein Atlas secretome (public; https://www.proteinatlas.org/humanproteome/secretome)
-  Secretome <- read.delim(file.path(data_dir, "HPA_secretome.tsv"))
+  Secretome <- read.csv(file.path(data_dir, "Secretome.csv"))
 
   UniProtTargets <- NULISA_Data %>%
     select(Target, UniProtID) %>%

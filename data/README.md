@@ -17,4 +17,11 @@ The scripts expect the following files in this folder.
 | `UniProt_Data.csv` | Mass, net charge at pH 7 and secretion status per target (UniProt, Human Protein Atlas). |
 | `Uniprot_sequences.csv` | Amino acid sequences and mass per UniProt ID. |
 | `Uniprot_subcellularlocalization.csv` | UniProt subcellular location per UniProt ID. |
-| `HPA_secretome.tsv` | Human Protein Atlas secretome annotation; only needed to re-create the UniProt files. |
+| `Secretome.csv` | Human Protein Atlas secretome annotation; only needed to re-create the UniProt files. |
+
+These files are the versions used for the manuscript and are included because UniProt and the
+Human Protein Atlas are updated regularly; re-running the retrieval code in
+`scripts/01_data_preparation.R` (not run by default) may give different annotations.
+
+- UniProt release 2025_04 ([uniprot.org](https://www.uniprot.org), CC BY 4.0): `UniProt_Data.csv`, `Uniprot_sequences.csv`, `Uniprot_subcellularlocalization.csv`
+- Human Protein Atlas version 24.1, secretome ([proteinatlas.org/humanproteome/secretome](https://www.proteinatlas.org/humanproteome/secretome), CC BY-SA 4.0): `Secretome.csv`; secretion status in `UniProt_Data.csv` combines both sources
